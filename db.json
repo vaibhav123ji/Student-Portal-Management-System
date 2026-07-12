@@ -1,0 +1,77 @@
+{
+  "students": [
+    {
+      "name": "Ananya Sharma",
+      "rollNumber": "CS21B001",
+      "studentId": "STU-2026-0001",
+      "course": "B.Tech",
+      "branch": "Computer Science",
+      "semester": 5,
+      "email": "ananya.sharma@college.edu",
+      "phone": "9876543210",
+      "address": "Lucknow, Uttar Pradesh",
+      "gender": "Female",
+      "dob": "2004-03-12",
+      "status": "Inactive",
+      "id": 1,
+      "profileImage": ""
+    },
+    {
+      "id": 2,
+      "studentId": "STU-2026-0002",
+      "rollNumber": "EC21B014",
+      "name": "Rohan Verma",
+      "course": "B.Tech",
+      "branch": "Electronics",
+      "semester": 5,
+      "email": "rohan.verma@college.edu",
+      "phone": "9876500011",
+      "address": "Kanpur, Uttar Pradesh",
+      "gender": "Male",
+      "dob": "2003-11-02",
+      "status": "Active",
+      "profileImage": ""
+    },
+    {
+      "id": 3,
+      "studentId": "STU-2026-0003",
+      "rollNumber": "ME20B009",
+      "name": "Priya Singh",
+      "course": "B.Tech",
+      "branch": "Mechanical",
+      "semester": 7,
+      "email": "priya.singh@college.edu",
+      "phone": "9876511122",
+      "address": "Varanasi, Uttar Pradesh",
+      "gender": "Female",
+      "dob": "2003-06-25",
+      "status": "Inactive",
+      "profileImage": ""
+    },
+    {
+      "id": 4,
+      "studentId": "STU-2026-0004",
+      "rollNumber": "CS21B045",
+      "name": "Arjun Mehta",
+      "course": "B.Tech",
+      "branch": "Computer Science",
+      "semester": 5,
+      "email": "arjun.mehta@college.edu",
+      "phone": "9876522233",
+      "address": "Agra, Uttar Pradesh",
+      "gender": "Male",
+      "dob": "2004-01-18",
+      "status": "Active",
+      "profileImage": ""
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Admin User",
+      "email": "admin@portal.edu",
+      "password": "admin123",
+      "role": "Administrator"
+    }
+  ]
+}
