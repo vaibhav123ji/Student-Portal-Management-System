@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import api from '../api/axios'
+import { fakeApi } from "../api/fakeApi";
 import AppLayout from '../components/AppLayout'
 import StatusBadge from '../components/StatusBadge'
 
@@ -18,30 +18,35 @@ export default function StudentList() {
   }, [])
 
   async function fetchStudents() {
-    setLoading(true)
-    try {
-      const { data } = await api.get('/students')
-      setStudents(data)
-      setError('')
-    } catch {
-      setError('Could not reach the mock API. Run "npm run server" in another terminal.')
-    } finally {
-      setLoading(false)
-    }
+  setLoading(true);
+
+  try {
+    const data = await fakeApi.getStudents();
+
+    setStudents(data);
+    setError("");
+  } catch {
+    setError("Could not load students.");
+  } finally {
+    setLoading(false);
   }
+}
 
   async function handleDelete(id, name) {
-    if (!window.confirm(`Remove ${name} from the portal?`)) return
-    setDeletingId(id)
-    try {
-      await api.delete(`/students/${id}`)
-      setStudents((prev) => prev.filter((s) => s.id !== id))
-    } catch {
-      setError('Could not delete this record. Please try again.')
-    } finally {
-      setDeletingId(null)
-    }
+  if (!window.confirm(`Remove ${name} from the portal?`)) return;
+
+  setDeletingId(id);
+
+  try {
+    await fakeApi.deleteStudent(id);
+
+    setStudents((prev) => prev.filter((s) => s.id !== id));
+  } catch {
+    setError("Could not delete student.");
+  } finally {
+    setDeletingId(null);
   }
+}
 
   const branches = useMemo(
     () => ['All', ...new Set(students.map((s) => s.branch))],

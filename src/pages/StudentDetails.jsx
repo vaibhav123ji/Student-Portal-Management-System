@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import api from '../api/axios'
+import { fakeApi } from "../api/fakeApi";
 import AppLayout from '../components/AppLayout'
 import StudentIDCard from '../components/StudentIDCard'
 
@@ -12,17 +12,27 @@ export default function StudentDetails() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    api.get(`/students/${id}`)
-      .then(({ data }) => setStudent(data))
-      .catch(() => setError('Could not load this student record.'))
-      .finally(() => setLoading(false))
-  }, [id])
-
-  async function handleDelete() {
-    if (!window.confirm(`Remove ${student.name} from the portal?`)) return
-    await api.delete(`/students/${id}`)
-    navigate('/students')
+  async function loadStudent() {
+    try {
+      const data = await fakeApi.getStudent(id);
+      setStudent(data);
+    } catch {
+      setError("Could not load this student record.");
+    } finally {
+      setLoading(false);
+    }
   }
+
+  loadStudent();
+}, [id]);
+
+ async function handleDelete() {
+  if (!window.confirm(`Remove ${student.name} from the portal?`)) return;
+
+  await fakeApi.deleteStudent(id);
+
+  navigate("/students");
+}
 
   if (loading) {
     return (
