@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import api from '../api/axios'
+import { fakeApi } from "../api/fakeApi";
 import AppLayout from '../components/AppLayout'
 
 const emptyForm = {
@@ -37,12 +37,21 @@ export default function StudentForm() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    if (!isEdit) return
-    api.get(`/students/${id}`)
-      .then(({ data }) => setForm({ ...emptyForm, ...data }))
-      .catch(() => setError('Could not load this student record.'))
-      .finally(() => setLoading(false))
-  }, [id, isEdit])
+  if (!isEdit) return;
+
+  async function loadStudent() {
+    try {
+      const data = await fakeApi.getStudent(id);
+      setForm({ ...emptyForm, ...data });
+    } catch (err) {
+      setError("Could not load this student record.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  loadStudent();
+}, [id, isEdit]);
 
   function update(field, value) {
     setForm((prev) => ({ ...prev, [field]: value }))
@@ -69,21 +78,23 @@ export default function StudentForm() {
   }
 
   async function handleSave() {
-    setSaving(true)
-    setError('')
-    try {
-      if (isEdit) {
-        await api.put(`/students/${id}`, form)
-      } else {
-        await api.post('/students', form)
-      }
-      navigate('/students')
-    } catch {
-      setError('Could not save this record. Please try again.')
-    } finally {
-      setSaving(false)
+  setSaving(true);
+  setError("");
+
+  try {
+    if (isEdit) {
+      await fakeApi.updateStudent(id, form);
+    } else {
+      await fakeApi.addStudent(form);
     }
+
+    navigate("/students");
+  } catch (err) {
+    setError("Could not save this record.");
+  } finally {
+    setSaving(false);
   }
+}
 
   if (loading) {
     return (

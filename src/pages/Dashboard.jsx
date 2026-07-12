@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import api from '../api/axios'
+import { fakeApi } from "../api/fakeApi";
 import AppLayout from '../components/AppLayout'
 import StatCard from '../components/StatCard'
 import StatusBadge from '../components/StatusBadge'
@@ -11,21 +11,19 @@ export default function Dashboard() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    let ignore = false
-    async function fetchStudents() {
-      try {
-        const { data } = await api.get('/students')
-        if (!ignore) setStudents(data)
-      } catch {
-        if (!ignore) setError('Could not reach the mock API. Run "npm run server" in another terminal.')
-      } finally {
-        if (!ignore) setLoading(false)
-      }
+  async function fetchStudents() {
+    try {
+      const data = await fakeApi.getStudents();
+      setStudents(data);
+    } catch (err) {
+      setError("Could not load students.");
+    } finally {
+      setLoading(false);
     }
-    fetchStudents()
-    return () => { ignore = true }
-  }, [])
+  }
 
+  fetchStudents();
+}, []);
   const stats = useMemo(() => {
     const total = students.length
     const active = students.filter((s) => s.status === 'Active').length
